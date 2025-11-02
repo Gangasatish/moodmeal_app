@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMeal – Smart Recipe Finder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ MoodMeal</h1>
+        <p>Find a meal that matches your mood!</p>
+        <form id="moodForm">
+            <input type="text" name="mood" placeholder="Enter your mood (happy, sad, tired...)" required>
+            <button type="submit">Find Recipe</button>
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById("moodForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const response = await fetch("/get_recipe", { method: "POST", body: formData });
+            const data = await response.json();
+            document.getElementById("result").innerHTML = "<h2>🍲 " + data.recipe + "</h2>";
+        });
+    </script>
+</body>
+</html>
